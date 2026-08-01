@@ -28,6 +28,7 @@ import kotlin.reflect.KProperty
 import kotlin.reflect.KProperty1
 import kotlin.reflect.full.memberProperties
 import kotlin.reflect.full.primaryConstructor
+import kotlin.reflect.jvm.isAccessible
 import kotlin.reflect.jvm.javaConstructor
 import kotlin.reflect.jvm.javaField
 import kotlin.reflect.jvm.javaGetter
@@ -99,6 +100,7 @@ private object DataClassFieldDiscoverer : FieldDiscoverer<MutableMap<KParameter,
             ->
             val resolvedType = GenericTypeReflector.resolveType(type, target)
             val field = properties.first { it.name == param.name }
+            field.isAccessible = true
 
             @Suppress("UNCHECKED_CAST")
             collector.accept(
